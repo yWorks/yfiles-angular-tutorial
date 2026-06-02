@@ -204,28 +204,7 @@ canvas based on the container dimensions, so an explicit size is required.
 
 ---
 
-## 8. Zoneless change detection
-
-Angular's default change detection relies on Zone.js to intercept browser APIs.
-Since yFiles fires its own events outside Angular's zone, it is cleaner to
-opt in to **zoneless** change detection:
-
-```ts
-// src/app/app.config.ts
-import { provideZonelessChangeDetection } from '@angular/core'
-
-export const appConfig: ApplicationConfig = {
-  providers: [provideBrowserGlobalErrorListeners(), provideZonelessChangeDetection()],
-}
-```
-
-With zoneless change detection, Angular only re-evaluates templates when a
-signal value changes. This avoids spurious change-detection cycles triggered
-by yFiles' internal DOM updates.
-
----
-
-## 9. Run it
+## 8. Run it
 
 ```bash
 npm start
@@ -247,7 +226,6 @@ Open `http://localhost:4200`. You should see a blank white canvas. Try panning
 | `@ViewChild`                          | Gives access to a template element reference by name.                                           |
 | `ngAfterViewInit()`                   | Lifecycle hook that fires after the template is rendered. Use for DOM access.                   |
 | `GraphViewerInputMode`                | Read-only interaction: pan, zoom, select. No graph editing.                                     |
-| `provideZonelessChangeDetection()`    | Disables Zone.js; Angular only re-evaluates signals. Avoids spurious cycles from yFiles events. |
 
 ---
 
