@@ -152,7 +152,7 @@ cause new elements to be created; missing IDs cause removal.
 ## 5. Angular signals — the reactive state layer
 
 This chapter introduces Angular's **signals API** as the reactive bridge
-between application data and the graph.
+between application data and the graph. See the Angular [Signals](https://angular.dev/guide/signals) documentation for in-depth explanations.
 
 ### `signal<T>()` — mutable reactive state
 
@@ -208,6 +208,25 @@ constructor(
   private injector: Injector
 ) {}
 ```
+
+### Signals and zoneless change detection
+
+Angular 21 uses **zoneless** change detection by default. This means Angular no
+longer relies on Zone.js — the library that traditionally monkey-patched browser
+async APIs to trigger change detection after every Promise, `setTimeout`, or event.
+
+Signals are what make this possible. When a template reads a signal, Angular
+registers an exact dependency. When that signal changes, only the affected views
+are re-evaluated — Angular always knows precisely what changed.
+
+For a yFiles app this matters: yFiles' own render loop and internal event handlers
+would otherwise trigger unnecessary change-detection passes under Zone.js. With
+signals + zoneless, Angular and yFiles stay out of each other's way entirely.
+
+`app.config.ts` only needs `provideBrowserGlobalErrorListeners()` — no explicit
+change-detection configuration is required.
+
+See the Angular [Zoneless](https://angular.dev/guide/zoneless) documentation for further information.
 
 ---
 
